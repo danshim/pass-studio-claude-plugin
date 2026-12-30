@@ -39,7 +39,6 @@ Call `create_pass` once:
     "backgroundColor": "#1f3a5f",
     "foregroundColor": "#ffffff",
     "labelColor": "#d9e2ec",
-    "logoUrl": "https://www.example.com/logo.png",
     "fields": { "programText": "1 point per visit. Free croissant at 10 points." }
   },
   "earning": {
@@ -55,6 +54,7 @@ Call `create_pass` once:
 }
 ```
 
+- The logo: add `logoUrl` to `design`, with the address that `analyze_website` returned or the user gave. Without it the card shows a default logo.
 - Points per amount spent: `"model": "amount", "rate": 1, "per": 1` is 1 point per 1.00 spent.
 - Other rewards: `percentage` or `fixed_amount` with `value`, or `free_shipping`.
 - With the visits model a card earns one visit per hour at most. `visitBufferHours` can be 1, 6, 12 or 24.

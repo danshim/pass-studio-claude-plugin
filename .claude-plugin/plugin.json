@@ -1,7 +1,7 @@
 {
   "name": "pass-studio",
   "displayName": "Pass Studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create Apple Wallet and Google Wallet loyalty cards, coupons, memberships and tickets, issue them to your customers, and run points, rewards and messages from Claude.",
   "author": { "name": "IDARDIRECT LLC", "url": "https://www.thepassstudio.com" },
   "homepage": "https://www.thepassstudio.com",
