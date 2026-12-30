@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pass-studio": {
+      "type": "http",
+      "url": "https://www.passstudio.online/api/mcp"
+    }
+  }
+}
