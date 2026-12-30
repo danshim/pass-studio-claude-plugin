@@ -21,32 +21,13 @@ Show the offer as it will read on the card, and wait for a yes.
 
 ## 2. Create the coupon with its journey
 
-One `create_pass` call:
+One `create_pass` call, with these fields. The values are an example. In `journey`, put the real id of the loyalty pass in `to`:
 
-```json
-{
-  "name": "Welcome offer",
-  "passType": "coupon",
-  "status": "active",
-  "design": {
-    "organizationName": "Harbor Bread",
-    "fields": {
-      "offerTitle": "15% off your order",
-      "discountType": "percentage",
-      "discountValue": 15,
-      "terms": "Valid for 30 days after you join.",
-      "expiryDate": "",
-      "maxUses": 1
-    }
-  },
-  "journey": {
-    "hops": [
-      { "when": "redeemed", "to": "<loyalty passId>" },
-      { "when": "days", "days": 30, "to": "<loyalty passId>" }
-    ]
-  }
-}
-```
+- `name`: `"Welcome offer"`
+- `passType`: `"coupon"`
+- `status`: `"active"`
+- `design`: `{"organizationName": "Harbor Bread", "fields": {"offerTitle": "15% off your order", "discountType": "percentage", "discountValue": 15, "terms": "Valid for 30 days after you join.", "expiryDate": "", "maxUses": 1}}`
+- `journey`: `{"hops": [{"when": "redeemed", "to": "id of the loyalty pass"}, {"when": "days", "days": 30, "to": "id of the loyalty pass"}]}`
 
 - **`maxUses: 1` is required here.** Without it the coupon is never used up, so the card never moves to the loyalty card.
 - **The discount is `discountType` with `discountValue`.** The title gives no discount by itself. `free_shipping` takes no value. For a free item or a gift, use `informational`.
@@ -59,4 +40,4 @@ Give the coupon's `shareUrl` and `shareQrUrl`. These are the links to post or pr
 
 At a counter with no store integration, staff read the offer on the card, apply it by hand, then scan the card so that it is marked used and becomes the loyalty card. `redeem_code` with the card's code does the same from here, on the user's yes. The card then carries a new code, the loyalty card's: read it with `list_cards` on the loyalty pass before the next call on that card.
 
-For any question about rates, link to https://www.thepassstudio.com/docs/billing and do not quote a figure.
+For any question about rates, send the user to the Billing page of the Pass Studio documentation and do not quote a figure.

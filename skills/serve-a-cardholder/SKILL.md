@@ -9,13 +9,13 @@ Uses the Pass Studio connector. Work on one person at a time.
 
 ## Find the card first
 
-Call `find_holder` with exactly one of `email`, `phone` or `barcodeContent`. For a card in a wallet, `banks[].balance` is the points balance.
+Call `find_holder` with exactly one of `email`, `phone` or `barcodeContent`. For a card in a wallet, the `balance` of each entry in `banks` is the points balance.
 
 `found: false` does not prove there is no card. A card that was issued and not yet added to a wallet is not returned: check `list_cards` on the pass with `stage` set to `issued`. A page can be empty while `hasMore` is true, so follow `nextCursor` to the end. When the account has several passes, ask which card the person has before searching them one by one. If a name fits more than one person, or a person has more than one card, ask which one. Never pick.
 
 ## Say it, then do it
 
-Before any call that changes a card, say in one line what will happen and to whom, and wait for a yes: "Add 5 points to anna@example.com on Harbor Bread Loyalty?"
+Before any call that changes a card, say in one line what will happen and to whom, and wait for a yes: "Add 5 points to Anna Miller's card on Harbor Bread Loyalty?"
 
 | Request | Tool | Notes |
 |---|---|---|

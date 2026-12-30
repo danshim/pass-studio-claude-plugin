@@ -13,7 +13,7 @@ Call `list_passes`. If the account already has an active loyalty pass, say so an
 
 ## 2. Propose
 
-Ask for the business's website and call `analyze_website` with `{ "url": "https://..." }`. Nothing is saved by this call. With no website, ask for the business name, the main color and a logo image address.
+Ask for the business's website and call `analyze_website` with its full address as `url`. Nothing is saved by this call. With no website, ask for the business name, the main color and a logo image address.
 
 Show the user one short proposal and let them change anything:
 
@@ -26,33 +26,13 @@ If `analyze_website` left something out, say what is missing. Do not invent a lo
 
 ## 3. Create, after a yes
 
-Call `create_pass` once:
+Call `create_pass` once, with these fields. The values are an example for a bakery:
 
-```json
-{
-  "name": "Harbor Bread Loyalty",
-  "passType": "loyalty",
-  "status": "active",
-  "design": {
-    "organizationName": "Harbor Bread",
-    "title": "Harbor Bread",
-    "backgroundColor": "#1f3a5f",
-    "foregroundColor": "#ffffff",
-    "labelColor": "#d9e2ec",
-    "fields": { "programText": "1 point per visit. Free croissant at 10 points." }
-  },
-  "earning": {
-    "enabled": true,
-    "model": "visits",
-    "rate": 1,
-    "reward": {
-      "threshold": 10,
-      "cost": 10,
-      "offer": { "type": "free_item", "itemText": "Free croissant" }
-    }
-  }
-}
-```
+- `name`: `"Harbor Bread Loyalty"`
+- `passType`: `"loyalty"`
+- `status`: `"active"`
+- `design`: `{"organizationName": "Harbor Bread", "title": "Harbor Bread", "backgroundColor": "#1f3a5f", "foregroundColor": "#ffffff", "labelColor": "#d9e2ec", "fields": {"programText": "1 point per visit. Free croissant at 10 points."}}`
+- `earning`: `{"enabled": true, "model": "visits", "rate": 1, "reward": {"threshold": 10, "cost": 10, "offer": {"type": "free_item", "itemText": "Free croissant"}}}`
 
 - The logo: add `logoUrl` to `design`, with the address that `analyze_website` returned or the user gave. Without it the card shows a default logo.
 - Points per amount spent: `"model": "amount", "rate": 1, "per": 1` is 1 point per 1.00 spent.
@@ -70,8 +50,8 @@ Read the answer before reporting success:
 1. Give the pass's `shareUrl` (the public sign-up link) and `shareQrUrl` (its QR code).
 2. Ask the user to add the card to their own phone first, to see what their customers will get.
 3. Then offer one next step:
-   - The counter: in Pass Studio, under Settings, Registers, create a register and open its link on the counter's phone or tablet. Staff scan cards there to count visits and redeem rewards. https://www.thepassstudio.com/docs/pos
-   - The website: a join button and the QR code. https://www.thepassstudio.com/docs/add-to-your-website
+   - The counter: in Pass Studio, under Settings, Registers, create a register and open its link on the counter's phone or tablet. Staff scan cards there to count visits and redeem rewards. The Pass Studio documentation has a page on it.
+   - The website: a join button and the QR code. The Pass Studio documentation has a page on adding them.
    - A welcome offer that becomes this card (the `welcome-offer` skill).
 
-For any question about rates, link to https://www.thepassstudio.com/docs/billing and do not quote a figure.
+For any question about rates, send the user to the Billing page of the Pass Studio documentation and do not quote a figure.

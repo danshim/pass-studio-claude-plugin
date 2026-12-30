@@ -1,7 +1,7 @@
 {
   "name": "pass-studio",
   "displayName": "Pass Studio",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Run your loyalty program in Apple Wallet and Google Wallet. Create loyalty cards, punch cards, coupons, membership cards and event tickets from your website, issue them to customers, and manage points, customer rewards and messages. Make a welcome coupon that turns into your loyalty card once it is used.",
   "author": { "name": "IDARDIRECT LLC", "url": "https://www.thepassstudio.com" },
   "homepage": "https://www.thepassstudio.com",
