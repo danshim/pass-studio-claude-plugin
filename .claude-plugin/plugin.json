@@ -4,7 +4,11 @@
   "version": "1.0.0",
   "description": "Create Apple Wallet and Google Wallet loyalty cards, coupons, memberships and tickets, issue them to your customers, and run points, rewards and messages from Claude.",
   "author": { "name": "IDARDIRECT LLC", "url": "https://www.thepassstudio.com" },
-  "homepage": "https://www.thepassstudio.com/docs/mcp",
+  "homepage": "https://www.thepassstudio.com",
+  "repository": "https://github.com/danshim/pass-studio-claude-plugin",
+  "documentationUrl": "https://www.thepassstudio.com/docs/mcp",
+  "supportUrl": "https://www.thepassstudio.com/support",
+  "termsOfServiceUrl": "https://www.thepassstudio.com/legal/terms",
   "privacyPolicyUrl": "https://www.thepassstudio.com/legal/privacy",
   "license": "MIT",
   "keywords": ["loyalty card", "loyalty program", "rewards", "points", "punch card", "Apple Wallet", "Google Wallet", "wallet pass", "membership card", "coupon", "welcome offer", "event ticket", "campaigns", "customer retention"]
